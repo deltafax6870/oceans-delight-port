@@ -33,6 +33,14 @@ jobs:
         run: echo "JAVA21_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Fetch pinned public Farmer's Delight 26.1.2 dependency
+        run: |
+          mkdir -p .local-deps
+          curl --fail --location --retry 3 \
+            https://github.com/BuaichiZY/FarmersDelight_26_Neo.ver/releases/download/26.1.2_Neo_fix8/FarmersDelight-26.1.2-1.3.3-fix8.jar \
+            --output .local-deps/FarmersDelight-26.1.2-1.3.3-fix8.jar
+          echo "18d54f4efc384dc7a874d7cd6a5f6877e681abdc0b182c93fd04c4a3a3502f8a  .local-deps/FarmersDelight-26.1.2-1.3.3-fix8.jar" | sha256sum --check
+          unzip -t .local-deps/FarmersDelight-26.1.2-1.3.3-fix8.jar
       - name: Build all production variants
         run: ./gradlew --no-daemon clean build
       - name: Validate production mod jars
