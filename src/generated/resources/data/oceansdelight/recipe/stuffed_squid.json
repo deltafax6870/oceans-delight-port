@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "oceansdelight:tentacles",
+    "farmersdelight:rice",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "oceansdelight:stuffed_squid"
+  }
+}

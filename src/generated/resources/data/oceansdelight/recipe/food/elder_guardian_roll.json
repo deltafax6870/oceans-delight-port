@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "oceansdelight:elder_guardian_slice",
+    "oceansdelight:elder_guardian_slice",
+    "farmersdelight:cooked_rice"
+  ],
+  "result": {
+    "id": "oceansdelight:elder_guardian_roll"
+  }
+}

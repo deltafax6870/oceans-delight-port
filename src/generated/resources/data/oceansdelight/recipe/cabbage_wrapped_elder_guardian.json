@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/cabbage",
+    "#c:crops/onion",
+    "#c:crops/tomato",
+    "oceansdelight:cooked_elder_guardian_slice"
+  ],
+  "result": {
+    "id": "oceansdelight:cabbage_wrapped_elder_guardian"
+  }
+}

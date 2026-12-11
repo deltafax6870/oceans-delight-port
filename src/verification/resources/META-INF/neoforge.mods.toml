@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="oceansdelight_checks"
+version="1.0.0"
+displayName="Ocean's Delight isolated validation"

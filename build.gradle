@@ -1,0 +1,25 @@
+plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.140' }
+group = 'com.scouter.oceansdelight'
+version = '1.0.4-port26.1.2'
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+neoForge {
+    version = '26.1.2.122'
+    mods { oceansdelight { sourceSet(sourceSets.main) } }
+    runs {
+        data { clientData(); programArguments.addAll('--mod', 'oceansdelight', '--all', '--output', file('src/generated/resources').absolutePath, '--existing', file('src/main/resources').absolutePath); gameDirectory = layout.projectDirectory.dir('.local/data') }
+        server { server(); gameDirectory = layout.projectDirectory.dir('.local/server'); programArguments.add('--nogui'); jvmArguments.addAll(['-Xms256M', '-Xmx1G']) }
+        client { client(); gameDirectory = layout.projectDirectory.dir('.local/client'); jvmArguments.addAll(['-Xms512M', '-Xmx1536M']) }
+    }
+}
+repositories { mavenCentral() }
+dependencies { implementation fileTree(dir: '.local-deps', include: ['*.jar']) }
+sourceSets.main.resources.srcDir 'src/generated/resources'
+tasks.withType(JavaCompile).configureEach { options.compilerArgs.addAll(['-Xmaxerrs','1000']) }
+if (providers.gradleProperty('portVerify').isPresent()) {
+    sourceSets { verification { compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath; runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath } }
+    neoForge.mods { oceansdelight_checks { sourceSet(sourceSets.verification) } }
+    neoForge.runs.server { jvmArguments.add('-Doceansdelight.verifyServer=true') }
+    neoForge.runs.client { jvmArguments.add('-Doceansdelight.verifyClient=true'); programArguments.addAll('--quickPlaySingleplayer', 'OceanDelightValidation', '--width', '1280', '--height', '800') }
+}
+tasks.named('processResources') { exclude '.cache/**' }
+tasks.named('jar') { from('LICENSE'); from('CREDITS.md') }

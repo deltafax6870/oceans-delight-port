@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="oceansdelight"
+version="1.0.4-port26.1.2"
+displayName="Ocean's Delight"
+authors="Scouter456"
+displayURL="https://github.com/Scouter456/Oceans_Delight"
+description="Ocean-themed culinary content. Unofficial Minecraft 26.1.2 port."
+[[dependencies.oceansdelight]]
+modId="neoforge"
+type="required"
+versionRange="[26.1.2.122,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.oceansdelight]]
+modId="minecraft"
+type="required"
+versionRange="[26.1.2,26.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.oceansdelight]]
+modId="farmersdelight"
+type="required"
+versionRange="[1.3.3,)"
+ordering="AFTER"
+side="BOTH"
