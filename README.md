@@ -1,4 +1,6 @@
 
+
+[**Optimization report, benchmark data, and plots**](optimization.md) · [Reproduction and contribution guide](CONTRIBUTING.md)
 Installation information
 =======
 
